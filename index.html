@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3976d8">
+    <meta name="description" content="A free, browser-based English vocabulary learning game.">
+    <title>Vocabulary Explorer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/responsive.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Application header">
+        <button class="brand-button" type="button" data-screen="main-menu" aria-label="Go to main menu">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>Vocabulary Explorer</span>
+        </button>
+        <button class="icon-button" type="button" data-screen="settings" aria-label="Open settings">
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </header>
+
+      <main id="app" tabindex="-1">
+        <section class="screen is-active" id="main-menu" data-screen-panel>
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Classroom Objects</p>
+              <h1>Learn new words,<br><span>listen, and play!</span></h1>
+              <p class="hero-subtitle">Explore English vocabulary through fun, bite-sized challenges.</p>
+
+              <div class="hero-actions">
+                <button class="primary-button" type="button" data-screen="mode-selection">
+                  <span class="button-icon" aria-hidden="true">▶</span>
+                  Play
+                </button>
+                <button class="secondary-button" type="button" data-screen="vocabulary-review">
+                  <span class="button-icon" aria-hidden="true">▦</span>
+                  Vocabulary Review
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-art" aria-label="A cheerful classroom with school supplies">
+              <div class="sun" aria-hidden="true"></div>
+              <div class="floating-card floating-card-book">
+                <img src="assets/images/vocabulary/classroom-objects/book.webp" alt="">
+              </div>
+              <div class="floating-card floating-card-bag">
+                <img src="assets/images/vocabulary/classroom-objects/school-bag.webp" alt="">
+              </div>
+              <div class="floating-card floating-card-pencil">
+                <img src="assets/images/vocabulary/classroom-objects/pencil.webp" alt="">
+              </div>
+              <div class="desk-scene" aria-hidden="true">
+                <div class="desk-board"></div>
+                <div class="desk-leg left"></div>
+                <div class="desk-leg right"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="progress-card" aria-label="Student progress summary">
+            <div class="progress-card-heading">
+              <div>
+                <p class="progress-label">Your progress</p>
+                <strong>Ready to explore</strong>
+              </div>
+              <div class="progress-badge" aria-label="0 points">0</div>
+            </div>
+            <div class="progress-stats">
+              <div>
+                <span class="stat-value">0</span>
+                <span class="stat-label">Rounds</span>
+              </div>
+              <div>
+                <span class="stat-value">0%</span>
+                <span class="stat-label">Accuracy</span>
+              </div>
+              <div>
+                <span class="stat-value">—</span>
+                <span class="stat-label">Best mode</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="screen" id="mode-selection" data-screen-panel hidden>
+          <div class="screen-heading">
+            <button class="back-button" type="button" data-screen="main-menu" aria-label="Back to main menu">←</button>
+            <div>
+              <p class="eyebrow">Choose a challenge</p>
+              <h1>Pick a game mode</h1>
+            </div>
+          </div>
+
+          <div class="mode-grid">
+            <button class="mode-card mode-listen" type="button" data-screen="difficulty-selection" data-selected-mode="Listen & Choose">
+              <span class="mode-icon" aria-hidden="true">♪</span>
+              <span class="mode-copy">
+                <strong>Listen &amp; Choose</strong>
+                <small>Hear a word and choose the picture</small>
+              </span>
+              <span class="mode-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="mode-card mode-match" type="button" data-screen="difficulty-selection" data-selected-mode="Word Match">
+              <span class="mode-icon" aria-hidden="true">⛓</span>
+              <span class="mode-copy">
+                <strong>Word Match</strong>
+                <small>Pair English words with pictures</small>
+              </span>
+              <span class="mode-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="mode-card mode-spell" type="button" data-screen="difficulty-selection" data-selected-mode="Spell It!">
+              <span class="mode-icon" aria-hidden="true">Aa</span>
+              <span class="mode-copy">
+                <strong>Spell It!</strong>
+                <small>Build the word letter by letter</small>
+              </span>
+              <span class="mode-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="mode-card mode-picture" type="button" data-screen="difficulty-selection" data-selected-mode="Guess the Picture">
+              <span class="mode-icon" aria-hidden="true">◉</span>
+              <span class="mode-copy">
+                <strong>Guess the Picture</strong>
+                <small>Reveal the picture and make a guess</small>
+              </span>
+              <span class="mode-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="screen" id="difficulty-selection" data-screen-panel hidden>
+          <div class="screen-heading">
+            <button class="back-button" type="button" data-screen="mode-selection" aria-label="Back to game modes">←</button>
+            <div>
+              <p class="eyebrow">Set your challenge</p>
+              <h1><span id="selected-mode-name">Choose</span> difficulty</h1>
+            </div>
+          </div>
+
+          <div class="difficulty-grid">
+            <button class="difficulty-card" type="button" data-difficulty="Easy">
+              <span class="difficulty-symbol difficulty-easy" aria-hidden="true">★</span>
+              <strong>Easy</strong>
+              <small>More support and fewer choices</small>
+              <span class="difficulty-action">Choose <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="difficulty-card featured" type="button" data-difficulty="Normal">
+              <span class="popular-label">Popular</span>
+              <span class="difficulty-symbol difficulty-normal" aria-hidden="true">★★</span>
+              <strong>Normal</strong>
+              <small>A balanced vocabulary challenge</small>
+              <span class="difficulty-action">Choose <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="difficulty-card" type="button" data-difficulty="Hard">
+              <span class="difficulty-symbol difficulty-hard" aria-hidden="true">★★★</span>
+              <strong>Hard</strong>
+              <small>Fewer hints and more options</small>
+              <span class="difficulty-action">Choose <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="screen" id="listen-choose" data-screen-panel hidden>
+          <div class="game-header">
+            <button class="back-button" type="button" data-screen="mode-selection" aria-label="Exit Listen and Choose">←</button>
+            <div class="game-heading">
+              <p class="eyebrow">Listen &amp; Choose</p>
+              <h1>Listen carefully!</h1>
+            </div>
+            <div class="game-score" aria-label="Current score">
+              <span>Score</span>
+              <strong id="listen-score">0</strong>
+            </div>
+          </div>
+
+          <div class="game-progress" aria-label="Question progress">
+            <div class="game-progress-copy">
+              <span id="listen-question-count">Question 1 of 10</span>
+              <span id="listen-difficulty">Normal</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+              <span id="listen-progress-bar"></span>
+            </div>
+          </div>
+
+          <div class="listen-game-card">
+            <div class="audio-prompt">
+              <button class="listen-speaker" type="button" id="listen-replay" aria-label="Replay the English word">
+                <span aria-hidden="true">♪</span>
+              </button>
+              <div>
+                <strong id="listen-prompt-word">Listen now</strong>
+                <small>Replay the word as many times as you need</small>
+              </div>
+            </div>
+            <div class="listen-answer-grid" id="listen-answer-grid" aria-label="Answer choices"></div>
+            <div class="listen-feedback" id="listen-feedback" aria-live="polite"></div>
+            <button class="primary-button listen-next" type="button" id="listen-next" hidden>Next question <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="screen" id="listen-results" data-screen-panel hidden>
+          <div class="results-card panel-card">
+            <div class="results-icon" aria-hidden="true">★</div>
+            <p class="eyebrow">Round complete</p>
+            <h1 id="listen-result-message">Great listening!</h1>
+            <div class="results-stats">
+              <div><strong id="listen-result-score">0</strong><span>Points</span></div>
+              <div><strong id="listen-result-correct">0</strong><span>Correct</span></div>
+              <div><strong id="listen-result-incorrect">0</strong><span>Incorrect</span></div>
+              <div><strong id="listen-result-accuracy">0%</strong><span>Accuracy</span></div>
+            </div>
+            <div class="result-stars" id="listen-result-stars" aria-label="Stars earned"></div>
+            <div class="incorrect-vocabulary" id="listen-result-vocabulary"></div>
+            <div class="results-actions">
+              <button class="primary-button" type="button" id="listen-play-again">Play again</button>
+              <button class="secondary-button" type="button" data-screen="mode-selection">Change game mode</button>
+              <button class="secondary-button" type="button" data-screen="main-menu">Main menu</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="word-match" data-screen-panel hidden>
+          <div class="game-header">
+            <button class="back-button" type="button" data-screen="mode-selection" aria-label="Exit Word Match">←</button>
+            <div class="game-heading">
+              <p class="eyebrow">Word Match</p>
+              <h1>Match each picture</h1>
+            </div>
+            <div class="game-score" aria-label="Current score">
+              <span>Score</span>
+              <strong id="match-score">0</strong>
+            </div>
+          </div>
+
+          <div class="game-progress" aria-label="Matching progress">
+            <div class="game-progress-copy">
+              <span id="match-progress-count">0 of 5 pairs</span>
+              <span id="match-difficulty">Easy</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+              <span id="match-progress-bar"></span>
+            </div>
+          </div>
+
+          <div class="match-board" id="match-board" aria-live="polite"></div>
+        </section>
+
+        <section class="screen" id="match-results" data-screen-panel hidden>
+          <div class="results-card panel-card">
+            <div class="results-icon" aria-hidden="true">★</div>
+            <p class="eyebrow">Round complete</p>
+            <h1 id="match-result-message">Great matching!</h1>
+            <div class="results-stats">
+              <div><strong id="match-result-score">0</strong><span>Points</span></div>
+              <div><strong id="match-result-correct">0</strong><span>Matched</span></div>
+              <div><strong id="match-result-incorrect">0</strong><span>Missed</span></div>
+              <div><strong id="match-result-accuracy">0%</strong><span>Accuracy</span></div>
+            </div>
+            <div class="result-stars" id="match-result-stars" aria-label="Stars earned"></div>
+            <div class="incorrect-vocabulary" id="match-result-vocabulary"></div>
+            <div class="results-actions">
+              <button class="primary-button" type="button" id="match-play-again">Play again</button>
+              <button class="secondary-button" type="button" data-screen="mode-selection">Change game mode</button>
+              <button class="secondary-button" type="button" data-screen="main-menu">Main menu</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="spell-it" data-screen-panel hidden>
+          <div class="game-header">
+            <button class="back-button" type="button" data-screen="mode-selection" aria-label="Exit Spell It">←</button>
+            <div class="game-heading">
+              <p class="eyebrow">Spell It!</p>
+              <h1>Build the word</h1>
+            </div>
+            <div class="game-score" aria-label="Current score">
+              <span>Score</span>
+              <strong id="spell-score">0</strong>
+            </div>
+          </div>
+
+          <div class="game-progress" aria-label="Spelling progress">
+            <div class="game-progress-copy">
+              <span id="spell-question-count">Question 1 of 10</span>
+              <span id="spell-difficulty">Easy</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+              <span id="spell-progress-bar"></span>
+            </div>
+          </div>
+
+          <div class="spell-game-card">
+            <div class="spell-visual">
+              <img id="spell-image" src="assets/images/vocabulary/classroom-objects/book.webp" alt="">
+              <button class="audio-button" type="button" id="spell-replay" aria-label="Replay the English word">♪</button>
+            </div>
+            <div class="spell-hint" id="spell-hint"></div>
+            <div class="selected-letters" id="selected-letters" aria-label="Selected letters"></div>
+            <div class="letter-tiles" id="letter-tiles" aria-label="Available letter tiles"></div>
+            <div class="spell-actions">
+              <button class="secondary-button" type="button" id="spell-clear">Clear</button>
+              <button class="primary-button" type="button" id="spell-submit">Check word</button>
+            </div>
+            <div class="spell-feedback" id="spell-feedback" aria-live="polite"></div>
+            <button class="primary-button spell-next" type="button" id="spell-next" hidden>Next question <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="screen" id="spell-results" data-screen-panel hidden>
+          <div class="results-card panel-card">
+            <div class="results-icon" aria-hidden="true">★</div>
+            <p class="eyebrow">Round complete</p>
+            <h1 id="spell-result-message">Great spelling!</h1>
+            <div class="results-stats">
+              <div><strong id="spell-result-score">0</strong><span>Points</span></div>
+              <div><strong id="spell-result-correct">0</strong><span>Correct</span></div>
+              <div><strong id="spell-result-incorrect">0</strong><span>Incorrect</span></div>
+              <div><strong id="spell-result-accuracy">0%</strong><span>Accuracy</span></div>
+            </div>
+            <div class="result-stars" id="spell-result-stars" aria-label="Stars earned"></div>
+            <div class="incorrect-vocabulary" id="spell-result-vocabulary"></div>
+            <div class="results-actions">
+              <button class="primary-button" type="button" id="spell-play-again">Play again</button>
+              <button class="secondary-button" type="button" data-screen="mode-selection">Change game mode</button>
+              <button class="secondary-button" type="button" data-screen="main-menu">Main menu</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="guess-picture" data-screen-panel hidden>
+          <div class="game-header">
+            <button class="back-button" type="button" data-screen="mode-selection" aria-label="Exit Guess the Picture">←</button>
+            <div class="game-heading">
+              <p class="eyebrow">Guess the Picture</p>
+              <h1>What is it?</h1>
+            </div>
+            <div class="game-score" aria-label="Current score">
+              <span>Score</span>
+              <strong id="picture-score">0</strong>
+            </div>
+          </div>
+
+          <div class="game-progress" aria-label="Picture guessing progress">
+            <div class="game-progress-copy">
+              <span id="picture-question-count">Question 1 of 10</span>
+              <span id="picture-difficulty">Easy</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+              <span id="picture-progress-bar"></span>
+            </div>
+          </div>
+
+          <div class="picture-game-card">
+            <div class="picture-stage" id="picture-stage">
+              <img id="picture-image" src="assets/images/vocabulary/classroom-objects/book.webp" alt="A concealed classroom object">
+              <div class="picture-concealer" id="picture-concealer" aria-hidden="true"></div>
+              <button class="picture-hint-button" type="button" id="picture-hint">Reveal hint <span aria-hidden="true">+</span></button>
+            </div>
+            <button class="picture-replay" type="button" id="picture-replay" aria-label="Replay the English word">♪ Replay word</button>
+            <div class="picture-feedback" id="picture-feedback" aria-live="polite"></div>
+            <div class="picture-options" id="picture-options" aria-label="Picture answer choices"></div>
+            <button class="primary-button picture-next" type="button" id="picture-next" hidden>Next question <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="screen" id="picture-results" data-screen-panel hidden>
+          <div class="results-card panel-card">
+            <div class="results-icon" aria-hidden="true">★</div>
+            <p class="eyebrow">Round complete</p>
+            <h1 id="picture-result-message">Great guessing!</h1>
+            <div class="results-stats">
+              <div><strong id="picture-result-score">0</strong><span>Points</span></div>
+              <div><strong id="picture-result-correct">0</strong><span>Correct</span></div>
+              <div><strong id="picture-result-incorrect">0</strong><span>Incorrect</span></div>
+              <div><strong id="picture-result-accuracy">0%</strong><span>Accuracy</span></div>
+            </div>
+            <div class="result-stars" id="picture-result-stars" aria-label="Stars earned"></div>
+            <div class="incorrect-vocabulary" id="picture-result-vocabulary"></div>
+            <div class="results-actions">
+              <button class="primary-button" type="button" id="picture-play-again">Play again</button>
+              <button class="secondary-button" type="button" data-screen="mode-selection">Change game mode</button>
+              <button class="secondary-button" type="button" data-screen="main-menu">Main menu</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="vocabulary-review" data-screen-panel hidden>
+          <div class="screen-heading">
+            <button class="back-button" type="button" data-screen="main-menu" aria-label="Back to main menu">←</button>
+            <div>
+              <p class="eyebrow">Practice library</p>
+              <h1>Vocabulary Review</h1>
+            </div>
+          </div>
+          <div class="review-toolbar">
+            <label class="search-field" for="vocabulary-search">
+              <span aria-hidden="true">⌕</span>
+              <span class="sr-only">Search vocabulary</span>
+              <input id="vocabulary-search" type="search" placeholder="Search English or Indonesian..." autocomplete="off">
+            </label>
+            <div class="review-filter" aria-label="Vocabulary review filter">
+              <button class="filter-button is-active" type="button" data-review-filter="all">All words</button>
+              <button class="filter-button" type="button" data-review-filter="practice">Need practice</button>
+            </div>
+          </div>
+          <div class="vocabulary-grid" id="vocabulary-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="screen" id="settings" data-screen-panel hidden>
+          <div class="screen-heading">
+            <button class="back-button" type="button" data-screen="main-menu" aria-label="Back to main menu">←</button>
+            <div>
+              <p class="eyebrow">Preferences</p>
+              <h1>Settings</h1>
+            </div>
+          </div>
+
+          <div class="settings-list panel-card">
+            <div class="setting-row">
+              <div>
+                <strong>Indonesian translations</strong>
+                <small>Show “Buku” alongside English words</small>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="translation-toggle">
+                <span class="toggle-track" aria-hidden="true"></span>
+                <span class="sr-only">Indonesian translations</span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Reset progress</strong>
+                <small>Clear rounds, scores, and practice history</small>
+              </div>
+              <button class="danger-button" type="button" id="reset-progress">Reset</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/vocabulary.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/results.js"></script>
+    <script src="js/games/listen-choose.js"></script>
+    <script src="js/games/word-match.js"></script>
+    <script src="js/games/spell-it.js"></script>
+    <script src="js/games/guess-picture.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

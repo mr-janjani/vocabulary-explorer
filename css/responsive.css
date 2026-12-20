@@ -1,0 +1,406 @@
+.settings-list {
+  max-width: 760px;
+  padding: 8px 24px;
+}
+
+.setting-row {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.setting-row:last-child {
+  border-bottom: 0;
+}
+
+.setting-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.setting-row small {
+  color: var(--color-muted);
+}
+
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 54px;
+  height: 32px;
+  flex: 0 0 54px;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+}
+
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #ccd6e5;
+  transition: background 150ms ease;
+}
+
+.toggle-track::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 4px;
+  top: 4px;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 2px 7px rgba(50, 65, 92, 0.22);
+  transition: transform 150ms ease;
+}
+
+.toggle input:checked + .toggle-track {
+  background: var(--color-primary);
+}
+
+.toggle input:checked + .toggle-track::after {
+  transform: translateX(22px);
+}
+
+.danger-button {
+  min-height: 42px;
+  color: #a94d4d;
+  border: 1px solid #efc8c8;
+  background: #fff5f5;
+}
+
+.danger-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr 0.75fr;
+  }
+
+  .hero-copy {
+    padding: 42px 34px;
+  }
+
+  .floating-card-bag {
+    left: 86px;
+  }
+
+  .floating-card-pencil {
+    display: none;
+  }
+
+  .progress-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .progress-card-heading {
+    justify-content: space-between;
+  }
+
+  .progress-stats {
+    border-top: 1px solid var(--color-border);
+    padding-top: 12px;
+  }
+
+  .vocabulary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    height: 68px;
+    padding: 0 16px;
+  }
+
+  .brand-button {
+    font-size: 0.92rem;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .screen {
+    padding: 16px 16px 36px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    padding: 36px 24px 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 13vw, 3.6rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+
+  .hero-art {
+    height: 260px;
+  }
+
+  .sun {
+    width: 68px;
+    height: 68px;
+    right: 40px;
+  }
+
+  .desk-scene {
+    right: 50%;
+    transform: translateX(50%) scale(0.78);
+  }
+
+  .floating-card-book {
+    width: 100px;
+    height: 100px;
+    left: 18px;
+  }
+
+  .floating-card-bag {
+    width: 94px;
+    height: 94px;
+    left: auto;
+    right: 16px;
+  }
+
+  .progress-card {
+    padding: 16px;
+  }
+
+  .progress-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .progress-stats div {
+    padding: 4px 6px;
+  }
+
+  .screen-heading {
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .screen-heading h1 {
+    font-size: 2.15rem;
+  }
+
+  .mode-grid,
+  .difficulty-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-card {
+    min-height: 128px;
+    grid-template-columns: 68px 1fr 32px;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .mode-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+  }
+
+  .difficulty-card {
+    min-height: 230px;
+  }
+
+  .settings-list {
+    padding: 8px 16px;
+  }
+
+  .setting-row {
+    gap: 12px;
+  }
+
+  .review-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-field {
+    min-width: 0;
+  }
+
+  .review-filter {
+    justify-content: stretch;
+  }
+
+  .filter-button {
+    flex: 1;
+  }
+
+  .vocabulary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vocabulary-card {
+    grid-template-columns: 72px 1fr 44px;
+  }
+
+  .vocabulary-image {
+    width: 72px;
+    height: 72px;
+  }
+
+  .game-header {
+    grid-template-columns: 48px 1fr;
+  }
+
+  .game-score {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .listen-game-card {
+    min-height: 380px;
+    padding: 18px 12px;
+  }
+
+  .audio-prompt {
+    text-align: center;
+  }
+
+  .listen-answer-grid,
+  .listen-answer-grid.listen-answer-grid-six {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .listen-answer {
+    min-height: 118px;
+  }
+
+  .listen-feedback {
+    width: 100%;
+  }
+
+  .results-card {
+    min-height: 420px;
+    padding: 28px 16px;
+  }
+
+  .results-stats {
+    gap: 6px;
+  }
+
+  .results-stats div {
+    padding: 12px 6px;
+  }
+
+  .results-actions {
+    width: 100%;
+  }
+
+  .results-actions button {
+    width: 100%;
+  }
+
+  .match-board {
+    min-height: 420px;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .match-column {
+    gap: 6px;
+  }
+
+  .match-card {
+    min-height: 68px;
+  }
+
+  .match-picture {
+    min-height: 68px;
+  }
+
+  .match-picture img {
+    height: 52px;
+  }
+
+  .match-word {
+    min-height: 68px;
+    font-size: 0.82rem;
+  }
+
+  .spell-game-card {
+    min-height: 440px;
+    padding: 16px 10px;
+  }
+
+  .spell-visual {
+    width: 150px;
+    height: 150px;
+  }
+
+  .selected-letters {
+    min-height: 54px;
+  }
+
+  .selected-letter,
+  .letter-tile {
+    width: 42px;
+    height: 42px;
+  }
+
+  .spell-actions {
+    width: 100%;
+  }
+
+  .spell-actions button {
+    width: 50%;
+    min-width: 0;
+  }
+
+  .picture-game-card {
+    min-height: 480px;
+    padding: 16px 10px;
+  }
+
+  .picture-stage {
+    height: 220px;
+  }
+
+  .picture-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .picture-option {
+    min-height: 54px;
+    font-size: 0.86rem;
+  }
+
+  .results-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .incorrect-word-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
