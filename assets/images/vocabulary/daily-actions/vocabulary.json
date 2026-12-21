@@ -1,0 +1,202 @@
+[
+  {
+    "id": "wake-up",
+    "category": "daily-actions",
+    "word": "Wake up",
+    "translation": "Bangun tidur",
+    "image": "assets/images/vocabulary/daily-actions/wake-up.webp",
+    "pronunciation": "Wake up",
+    "example": "I wake up early.",
+    "exampleTranslation": "Saya bangun pagi."
+  },
+  {
+    "id": "brush",
+    "category": "daily-actions",
+    "word": "Brush",
+    "translation": "Menyikat",
+    "image": "assets/images/vocabulary/daily-actions/brush.webp",
+    "pronunciation": "Brush",
+    "example": "I brush my teeth.",
+    "exampleTranslation": "Saya menyikat gigi."
+  },
+  {
+    "id": "wash",
+    "category": "daily-actions",
+    "word": "Wash",
+    "translation": "Mencuci",
+    "image": "assets/images/vocabulary/daily-actions/wash.webp",
+    "pronunciation": "Wash",
+    "example": "I wash my face.",
+    "exampleTranslation": "Saya mencuci muka."
+  },
+  {
+    "id": "get-dressed",
+    "category": "daily-actions",
+    "word": "Get dressed",
+    "translation": "Berpakaian",
+    "image": "assets/images/vocabulary/daily-actions/get-dressed.webp",
+    "pronunciation": "Get dressed",
+    "example": "I get dressed.",
+    "exampleTranslation": "Saya berpakaian."
+  },
+  {
+    "id": "eat",
+    "category": "daily-actions",
+    "word": "Eat",
+    "translation": "Makan",
+    "image": "assets/images/vocabulary/daily-actions/eat.webp",
+    "pronunciation": "Eat",
+    "example": "I eat rice.",
+    "exampleTranslation": "Saya makan nasi."
+  },
+  {
+    "id": "drink",
+    "category": "daily-actions",
+    "word": "Drink",
+    "translation": "Minum",
+    "image": "assets/images/vocabulary/daily-actions/drink.webp",
+    "pronunciation": "Drink",
+    "example": "I drink water.",
+    "exampleTranslation": "Saya minum air."
+  },
+  {
+    "id": "cook",
+    "category": "daily-actions",
+    "word": "Cook",
+    "translation": "Memasak",
+    "image": "assets/images/vocabulary/daily-actions/cook.webp",
+    "pronunciation": "Cook",
+    "example": "I cook dinner.",
+    "exampleTranslation": "Saya memasak makan malam."
+  },
+  {
+    "id": "sleep",
+    "category": "daily-actions",
+    "word": "Sleep",
+    "translation": "Tidur",
+    "image": "assets/images/vocabulary/daily-actions/sleep.webp",
+    "pronunciation": "Sleep",
+    "example": "I sleep at night.",
+    "exampleTranslation": "Saya tidur pada malam hari."
+  },
+  {
+    "id": "read",
+    "category": "daily-actions",
+    "word": "Read",
+    "translation": "Membaca",
+    "image": "assets/images/vocabulary/daily-actions/read.webp",
+    "pronunciation": "Read",
+    "example": "I read a book.",
+    "exampleTranslation": "Saya membaca buku."
+  },
+  {
+    "id": "write",
+    "category": "daily-actions",
+    "word": "Write",
+    "translation": "Menulis",
+    "image": "assets/images/vocabulary/daily-actions/write.webp",
+    "pronunciation": "Write",
+    "example": "I write in my notebook.",
+    "exampleTranslation": "Saya menulis di buku catatan."
+  },
+  {
+    "id": "study",
+    "category": "daily-actions",
+    "word": "Study",
+    "translation": "Belajar",
+    "image": "assets/images/vocabulary/daily-actions/study.webp",
+    "pronunciation": "Study",
+    "example": "I study English.",
+    "exampleTranslation": "Saya belajar bahasa Inggris."
+  },
+  {
+    "id": "talk",
+    "category": "daily-actions",
+    "word": "Talk",
+    "translation": "Berbicara / Mengobrol",
+    "image": "assets/images/vocabulary/daily-actions/talk.webp",
+    "pronunciation": "Talk",
+    "example": "I talk to my friend.",
+    "exampleTranslation": "Saya berbicara dengan teman saya."
+  },
+  {
+    "id": "walk",
+    "category": "daily-actions",
+    "word": "Walk",
+    "translation": "Berjalan",
+    "image": "assets/images/vocabulary/daily-actions/walk.webp",
+    "pronunciation": "Walk",
+    "example": "I walk to school.",
+    "exampleTranslation": "Saya berjalan ke sekolah."
+  },
+  {
+    "id": "run",
+    "category": "daily-actions",
+    "word": "Run",
+    "translation": "Berlari",
+    "image": "assets/images/vocabulary/daily-actions/run.webp",
+    "pronunciation": "Run",
+    "example": "I run in the park.",
+    "exampleTranslation": "Saya berlari di taman."
+  },
+  {
+    "id": "play",
+    "category": "daily-actions",
+    "word": "Play",
+    "translation": "Bermain",
+    "image": "assets/images/vocabulary/daily-actions/play.webp",
+    "pronunciation": "Play",
+    "example": "I play football.",
+    "exampleTranslation": "Saya bermain sepak bola."
+  },
+  {
+    "id": "listen",
+    "category": "daily-actions",
+    "word": "Listen",
+    "translation": "Mendengarkan",
+    "image": "assets/images/vocabulary/daily-actions/listen.webp",
+    "pronunciation": "Listen",
+    "example": "I listen to music.",
+    "exampleTranslation": "Saya mendengarkan musik."
+  },
+  {
+    "id": "watch",
+    "category": "daily-actions",
+    "word": "Watch",
+    "translation": "Menonton",
+    "image": "assets/images/vocabulary/daily-actions/watch.webp",
+    "pronunciation": "Watch",
+    "example": "I watch television.",
+    "exampleTranslation": "Saya menonton televisi."
+  },
+  {
+    "id": "clean",
+    "category": "daily-actions",
+    "word": "Clean",
+    "translation": "Membersihkan",
+    "image": "assets/images/vocabulary/daily-actions/clean.webp",
+    "pronunciation": "Clean",
+    "example": "I clean my room.",
+    "exampleTranslation": "Saya membersihkan kamar saya."
+  },
+  {
+    "id": "go",
+    "category": "daily-actions",
+    "word": "Go",
+    "translation": "Pergi",
+    "image": "assets/images/vocabulary/daily-actions/go.webp",
+    "pronunciation": "Go",
+    "example": "I go to school.",
+    "exampleTranslation": "Saya pergi ke sekolah."
+  },
+  {
+    "id": "sing",
+    "category": "daily-actions",
+    "word": "Sing",
+    "translation": "Bernyanyi",
+    "image": "assets/images/vocabulary/daily-actions/sing.webp",
+    "pronunciation": "Sing",
+    "example": "I sing a song.",
+    "exampleTranslation": "Saya menyanyikan sebuah lagu."
+  }
+]

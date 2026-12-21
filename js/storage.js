@@ -2,7 +2,7 @@
 
 window.VocabularyStorage = (() => {
   const STORAGE_KEY = "vocabularyExplorer";
-  const STORAGE_VERSION = 1;
+  const STORAGE_VERSION = 2;
 
   function createDefaultState() {
     return {
@@ -10,6 +10,7 @@ window.VocabularyStorage = (() => {
       selectedDifficulty: "Normal",
       language: "english",
       indonesianTranslations: false,
+      selectedCategory: "classroom-objects",
       completedRounds: 0,
       totalQuestions: 0,
       correctAnswers: 0,
@@ -21,13 +22,30 @@ window.VocabularyStorage = (() => {
       },
       totalPoints: 0,
       practiceIds: [],
-      recentlyPlayedModes: []
+      recentlyPlayedModes: [],
+      recentlyPlayedCategories: [],
+      categoryStats: {
+        "classroom-objects": {
+          completedRounds: 0,
+          totalQuestions: 0,
+          correctAnswers: 0,
+          bestScores: { listenChoose: 0, wordMatch: 0, spellIt: 0, guessPicture: 0 },
+          practiceIds: []
+        },
+        "daily-actions": {
+          completedRounds: 0,
+          totalQuestions: 0,
+          correctAnswers: 0,
+          bestScores: { listenChoose: 0, wordMatch: 0, spellIt: 0, guessPicture: 0 },
+          practiceIds: []
+        }
+      }
     };
   }
 
   function mergeValidState(raw) {
     const defaults = createDefaultState();
-    if (!raw || typeof raw !== "object" || raw.version !== STORAGE_VERSION) {
+    if (!raw || typeof raw !== "object") {
       return defaults;
     }
 
@@ -46,6 +64,33 @@ window.VocabularyStorage = (() => {
     state.language = state.indonesianTranslations ? "indonesian" : "english";
     state.practiceIds = Array.isArray(raw.practiceIds) ? raw.practiceIds.filter((id) => typeof id === "string") : [];
     state.recentlyPlayedModes = Array.isArray(raw.recentlyPlayedModes) ? raw.recentlyPlayedModes.filter((mode) => typeof mode === "string").slice(0, 5) : [];
+    state.recentlyPlayedCategories = Array.isArray(raw.recentlyPlayedCategories) ? raw.recentlyPlayedCategories.filter((category) => typeof category === "string").slice(0, 5) : [];
+    state.selectedCategory = ["classroom-objects", "daily-actions"].includes(raw.selectedCategory) ? raw.selectedCategory : "classroom-objects";
+
+    ["classroom-objects", "daily-actions"].forEach((categoryId) => {
+      const source = raw.categoryStats?.[categoryId] || {};
+      const migrated = categoryId === "classroom-objects" && raw.version === 1
+        ? {
+            completedRounds: state.completedRounds,
+            totalQuestions: state.totalQuestions,
+            correctAnswers: state.correctAnswers,
+            bestScores: state.bestScores,
+            practiceIds: state.practiceIds
+          }
+        : source;
+      const current = defaults.categoryStats[categoryId];
+      const bestScores = { ...current.bestScores, ...(migrated.bestScores || {}) };
+      Object.keys(bestScores).forEach((mode) => {
+        bestScores[mode] = Number.isInteger(bestScores[mode]) && bestScores[mode] >= 0 ? bestScores[mode] : 0;
+      });
+      state.categoryStats[categoryId] = {
+        completedRounds: Number.isInteger(migrated.completedRounds) && migrated.completedRounds >= 0 ? migrated.completedRounds : current.completedRounds,
+        totalQuestions: Number.isInteger(migrated.totalQuestions) && migrated.totalQuestions >= 0 ? migrated.totalQuestions : current.totalQuestions,
+        correctAnswers: Number.isInteger(migrated.correctAnswers) && migrated.correctAnswers >= 0 ? migrated.correctAnswers : current.correctAnswers,
+        bestScores,
+        practiceIds: Array.isArray(migrated.practiceIds) ? migrated.practiceIds.filter((id) => typeof id === "string") : []
+      };
+    });
 
     Object.keys(state.bestScores).forEach((mode) => {
       state.bestScores[mode] = Number.isInteger(state.bestScores[mode]) && state.bestScores[mode] >= 0 ? state.bestScores[mode] : 0;

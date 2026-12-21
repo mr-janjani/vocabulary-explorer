@@ -211,6 +211,7 @@
   }
 
   .mode-grid,
+  .category-grid,
   .difficulty-grid {
     grid-template-columns: 1fr;
   }

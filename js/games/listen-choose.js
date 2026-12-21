@@ -46,7 +46,8 @@ window.ListenChooseGame = (() => {
 
   function start(selectedDifficulty) {
     difficulty = ["Easy", "Normal", "Hard"].includes(selectedDifficulty) ? selectedDifficulty : "Normal";
-    questions = shuffle(window.VocabularyData.items).slice(0, QUESTION_COUNT);
+    const categoryId = window.VocabularyStorage.load().selectedCategory;
+    questions = shuffle(window.VocabularyData.getByCategory(categoryId)).slice(0, QUESTION_COUNT);
     currentIndex = 0;
     score = 0;
     correctCount = 0;
@@ -56,7 +57,9 @@ window.ListenChooseGame = (() => {
   }
 
   function getOptions(target) {
-    const distractors = shuffle(window.VocabularyData.items.filter((item) => item.id !== target.id));
+    const categoryId = window.VocabularyStorage.load().selectedCategory;
+    const pool = window.VocabularyData.getByCategory(categoryId);
+    const distractors = shuffle(pool.filter((item) => item.id !== target.id));
     return shuffle([target, ...distractors.slice(0, optionCount() - 1)]);
   }
 
@@ -159,9 +162,18 @@ window.ListenChooseGame = (() => {
     const stars = window.VocabularyScoring.roundStars(percentage);
 
     window.VocabularyStorage.update((state) => {
+      const categoryId = state.selectedCategory;
+      const categoryStats = state.categoryStats[categoryId];
+      const categoryPractice = new Set(categoryStats.practiceIds);
+      roundPracticeIds.forEach((id) => categoryPractice.add(id));
+      const categoryBest = {
+        ...categoryStats.bestScores,
+        listenChoose: Math.max(categoryStats.bestScores.listenChoose, finalScore)
+      };
       const practiceIds = new Set(state.practiceIds);
       roundPracticeIds.forEach((id) => practiceIds.add(id));
       const recentlyPlayed = ["Listen & Choose", ...state.recentlyPlayedModes].filter((mode, index, modes) => modes.indexOf(mode) === index).slice(0, 5);
+      const recentlyPlayedCategories = [categoryId, ...(state.recentlyPlayedCategories || [])].filter((id, index, ids) => ids.indexOf(id) === index).slice(0, 5);
       return {
         ...state,
         completedRounds: state.completedRounds + 1,
@@ -173,7 +185,19 @@ window.ListenChooseGame = (() => {
           listenChoose: Math.max(state.bestScores.listenChoose, finalScore)
         },
         practiceIds: [...practiceIds],
-        recentlyPlayedModes: recentlyPlayed
+        recentlyPlayedModes: recentlyPlayed,
+        recentlyPlayedCategories,
+        categoryStats: {
+          ...state.categoryStats,
+          [categoryId]: {
+            ...categoryStats,
+            completedRounds: categoryStats.completedRounds + 1,
+            totalQuestions: categoryStats.totalQuestions + QUESTION_COUNT,
+            correctAnswers: categoryStats.correctAnswers + correctCount,
+            bestScores: categoryBest,
+            practiceIds: [...categoryPractice]
+          }
+        }
       };
     });
 

@@ -41,7 +41,8 @@ window.WordMatchGame = (() => {
 
   function start(selectedDifficulty) {
     difficulty = ["Easy", "Normal", "Hard"].includes(selectedDifficulty) ? selectedDifficulty : "Easy";
-    pairs = shuffle(window.VocabularyData.items).slice(0, pairCount());
+    const categoryId = window.VocabularyStorage.load().selectedCategory;
+    pairs = shuffle(window.VocabularyData.getByCategory(categoryId)).slice(0, pairCount());
     selectedPicture = null;
     selectedWord = null;
     matchedCount = 0;
@@ -191,9 +192,14 @@ window.WordMatchGame = (() => {
     const finalScore = score + 10;
     const percentage = Math.round((score / (pairs.length * 10)) * 100);
     window.VocabularyStorage.update((state) => {
+      const categoryId = state.selectedCategory;
+      const categoryStats = state.categoryStats[categoryId];
+      const categoryPractice = new Set(categoryStats.practiceIds);
+      practiceIds.forEach((id) => categoryPractice.add(id));
       const practiceSet = new Set(state.practiceIds);
       practiceIds.forEach((id) => practiceSet.add(id));
       const recent = ["Word Match", ...state.recentlyPlayedModes].filter((mode, index, modes) => modes.indexOf(mode) === index).slice(0, 5);
+      const recentlyPlayedCategories = [categoryId, ...(state.recentlyPlayedCategories || [])].filter((id, index, ids) => ids.indexOf(id) === index).slice(0, 5);
       return {
         ...state,
         completedRounds: state.completedRounds + 1,
@@ -205,7 +211,22 @@ window.WordMatchGame = (() => {
           wordMatch: Math.max(state.bestScores.wordMatch, finalScore)
         },
         practiceIds: [...practiceSet],
-        recentlyPlayedModes: recent
+        recentlyPlayedModes: recent,
+        recentlyPlayedCategories,
+        categoryStats: {
+          ...state.categoryStats,
+          [categoryId]: {
+            ...categoryStats,
+            completedRounds: categoryStats.completedRounds + 1,
+            totalQuestions: categoryStats.totalQuestions + pairs.length,
+            correctAnswers: categoryStats.correctAnswers + matchedCount,
+            bestScores: {
+              ...categoryStats.bestScores,
+              wordMatch: Math.max(categoryStats.bestScores.wordMatch, finalScore)
+            },
+            practiceIds: [...categoryPractice]
+          }
+        }
       };
     });
 

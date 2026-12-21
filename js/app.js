@@ -15,6 +15,13 @@ function showScreen(screenId) {
     return;
   }
 
+  progress = window.VocabularyStorage.load();
+  const selectedCategory = window.VocabularyData.getCategory(progress.selectedCategory);
+  const heroEyebrow = document.querySelector(".hero .eyebrow");
+  if (heroEyebrow && selectedCategory) {
+    heroEyebrow.textContent = selectedCategory.name;
+  }
+
   window.VocabularyAudio.stopAudio();
   screenPanels.forEach((panel) => {
     const isTarget = panel === target;
@@ -56,15 +63,16 @@ function renderProgressSummary() {
   progress = window.VocabularyStorage.load();
   const badge = document.querySelector(".progress-badge");
   const values = document.querySelectorAll(".progress-stats .stat-value");
+  const categoryStats = progress.categoryStats?.[progress.selectedCategory];
 
   if (badge) {
     badge.textContent = String(progress.totalPoints);
     badge.setAttribute("aria-label", `${progress.totalPoints} points`);
   }
   if (values.length === 3) {
-    values[0].textContent = String(progress.completedRounds);
-    values[1].textContent = formatAccuracy(progress);
-    values[2].textContent = getBestMode(progress);
+    values[0].textContent = String(categoryStats?.completedRounds || 0);
+    values[1].textContent = formatAccuracy(categoryStats || progress);
+    values[2].textContent = getBestMode(categoryStats || progress);
   }
 }
 
@@ -74,7 +82,7 @@ function renderVocabularyReview() {
   }
 
   progress = window.VocabularyStorage.load();
-  let items = window.VocabularyData.search(vocabularySearch?.value || "");
+  let items = window.VocabularyData.search(vocabularySearch?.value || "", reviewFilter === "practice" ? "all" : reviewFilter);
   if (reviewFilter === "practice") {
     items = items.filter((item) => progress.practiceIds.includes(item.id));
   }
@@ -100,8 +108,11 @@ function renderVocabularyReview() {
       <div class="vocabulary-card-copy">
         <strong>${item.word}</strong>
         ${progress.indonesianTranslations ? `<small>${item.translation}</small>` : ""}
+        ${item.example ? `<em class="vocabulary-example">${item.example}</em>` : ""}
+        ${item.example ? `<button class="example-audio-button" type="button" data-example-pronounce="${item.example}" aria-label="Pronounce example: ${item.example}">Listen to example ♪</button>` : ""}
+        ${progress.indonesianTranslations && item.exampleTranslation ? `<small class="example-translation">${item.exampleTranslation}</small>` : ""}
       </div>
-      <button class="audio-button" type="button" aria-label="Pronounce ${item.word}" data-pronounce="${item.pronunciation}">
+      <button class="audio-button" type="button" aria-label="Pronounce ${item.word}" data-pronounce="${item.pronunciation}" ${item.example ? `data-example="${item.example}"` : ""}>
         <span aria-hidden="true">♪</span>
       </button>
     `;
@@ -123,6 +134,12 @@ function applySettings() {
 }
 
 document.addEventListener("click", (event) => {
+  const categoryButton = event.target.closest("[data-category]");
+  if (categoryButton) {
+    const categoryId = categoryButton.dataset.category;
+    progress = window.VocabularyStorage.update((state) => ({ ...state, selectedCategory: categoryId }));
+  }
+
   const screenButton = event.target.closest("[data-screen]");
   if (screenButton) {
     const selectedMode = screenButton.dataset.selectedMode;
@@ -130,6 +147,12 @@ document.addEventListener("click", (event) => {
       selectedModeName.textContent = selectedMode;
     }
     showScreen(screenButton.dataset.screen);
+    return;
+  }
+
+  const exampleAudioButton = event.target.closest("[data-example-pronounce]");
+  if (exampleAudioButton) {
+    window.VocabularyAudio.speakWord(exampleAudioButton.dataset.examplePronounce);
     return;
   }
 

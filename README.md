@@ -2,9 +2,9 @@
 
 Vocabulary Explorer is a client-side English vocabulary learning game for beginner Indonesian students.
 
-## Stage 8
+## Daily Actions update
 
-Stage 8 is the final responsive QA and deployment stage. The complete static application includes all four game modes, reusable scoring and results, LocalStorage progress, vocabulary review, and GitHub Pages-compatible relative assets.
+The application now includes two vocabulary categories: Classroom Objects and Daily Actions. Category selection is shared by all four game modes, vocabulary review, and category-specific progress.
 
 ## Local testing
 
@@ -56,8 +56,8 @@ The project uses relative paths, so it works from a project URL such as `https:/
 
 ## Updating the project
 
-- Edit the 20-item classroom pack in `js/vocabulary.js`.
-- Replace classroom-object illustrations in `assets/images/vocabulary/classroom-objects/` using `<vocabulary-id>.webp` filenames.
+- Edit vocabulary packs in `js/vocabulary.js`.
+- Replace illustrations under `assets/images/vocabulary/<category-id>/` using `<vocabulary-id>.webp` filenames.
 - Add future game modules under `js/games/`.
 - Update styles in `css/style.css`, `css/game.css`, and `css/responsive.css`.
 - Commit and push changes to the configured Pages branch.
@@ -69,6 +69,7 @@ Add an item to the `items` array in `js/vocabulary.js`:
 ```javascript
 {
   id: "example",
+  category: "classroom-objects",
   word: "Example",
   translation: "Contoh",
   image: "assets/images/vocabulary/classroom-objects/example.webp",
