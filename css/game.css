@@ -1,3 +1,83 @@
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.category-card {
+  min-height: 220px;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  border-color: #b9cff2;
+  box-shadow: var(--shadow-md);
+}
+
+.category-art {
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: var(--color-primary-soft);
+}
+
+.category-art.daily-art {
+  background: #fff4d6;
+}
+
+.category-art img {
+  width: 132px;
+  height: 132px;
+  object-fit: contain;
+}
+
+.category-copy,
+.category-action {
+  grid-column: 2;
+}
+
+.category-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-copy strong {
+  font-size: 1.28rem;
+}
+
+.category-copy small {
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.category-copy b {
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.category-action {
+  justify-self: end;
+  color: var(--color-primary);
+  font-weight: 900;
+}
+
 .mode-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -309,6 +389,27 @@
 .vocabulary-card-copy small {
   color: var(--color-muted);
   line-height: 1.35;
+}
+
+.vocabulary-example {
+  color: var(--color-ink);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.example-translation {
+  color: var(--color-primary) !important;
+}
+
+.example-audio-button {
+  width: fit-content;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 .audio-button {

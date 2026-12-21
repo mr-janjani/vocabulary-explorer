@@ -64,7 +64,8 @@ window.SpellItGame = (() => {
 
   function start(selectedDifficulty) {
     difficulty = ["Easy", "Normal", "Hard"].includes(selectedDifficulty) ? selectedDifficulty : "Easy";
-    questions = shuffle(window.VocabularyData.items).slice(0, QUESTION_COUNT);
+    const categoryId = window.VocabularyStorage.load().selectedCategory;
+    questions = shuffle(window.VocabularyData.getByCategory(categoryId)).slice(0, QUESTION_COUNT);
     currentIndex = 0;
     score = 0;
     correctCount = 0;
@@ -215,9 +216,14 @@ window.SpellItGame = (() => {
     const percentage = Math.round((score / (QUESTION_COUNT * 10)) * 100);
 
     window.VocabularyStorage.update((state) => {
+      const categoryId = state.selectedCategory;
+      const categoryStats = state.categoryStats[categoryId];
+      const categoryPractice = new Set(categoryStats.practiceIds);
+      practiceIds.forEach((id) => categoryPractice.add(id));
       const practiceSet = new Set(state.practiceIds);
       practiceIds.forEach((id) => practiceSet.add(id));
       const recent = ["Spell It!", ...state.recentlyPlayedModes].filter((mode, index, modes) => modes.indexOf(mode) === index).slice(0, 5);
+      const recentlyPlayedCategories = [categoryId, ...(state.recentlyPlayedCategories || [])].filter((id, index, ids) => ids.indexOf(id) === index).slice(0, 5);
       return {
         ...state,
         completedRounds: state.completedRounds + 1,
@@ -229,7 +235,22 @@ window.SpellItGame = (() => {
           spellIt: Math.max(state.bestScores.spellIt, finalScore)
         },
         practiceIds: [...practiceSet],
-        recentlyPlayedModes: recent
+        recentlyPlayedModes: recent,
+        recentlyPlayedCategories,
+        categoryStats: {
+          ...state.categoryStats,
+          [categoryId]: {
+            ...categoryStats,
+            completedRounds: categoryStats.completedRounds + 1,
+            totalQuestions: categoryStats.totalQuestions + QUESTION_COUNT,
+            correctAnswers: categoryStats.correctAnswers + correctCount,
+            bestScores: {
+              ...categoryStats.bestScores,
+              spellIt: Math.max(categoryStats.bestScores.spellIt, finalScore)
+            },
+            practiceIds: [...categoryPractice]
+          }
+        }
       };
     });
 

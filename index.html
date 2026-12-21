@@ -31,7 +31,7 @@
               <p class="hero-subtitle">Explore English vocabulary through fun, bite-sized challenges.</p>
 
               <div class="hero-actions">
-                <button class="primary-button" type="button" data-screen="mode-selection">
+                <button class="primary-button" type="button" data-screen="category-selection">
                   <span class="button-icon" aria-hidden="true">▶</span>
                   Play
                 </button>
@@ -84,6 +84,28 @@
               </div>
             </div>
           </aside>
+        </section>
+
+        <section class="screen" id="category-selection" data-screen-panel hidden>
+          <div class="screen-heading">
+            <button class="back-button" type="button" data-screen="main-menu" aria-label="Back to main menu">←</button>
+            <div>
+              <p class="eyebrow">Choose a collection</p>
+              <h1>Pick a category</h1>
+            </div>
+          </div>
+          <div class="category-grid">
+            <button class="category-card" type="button" data-category="classroom-objects" data-screen="mode-selection">
+              <span class="category-art classroom-art"><img src="assets/images/vocabulary/classroom-objects/book.webp" alt=""></span>
+              <span class="category-copy"><strong>Classroom Objects</strong><small>Things you find in and around the classroom.</small><b>20 vocabulary items</b></span>
+              <span class="category-action">Select <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="category-card" type="button" data-category="daily-actions" data-screen="mode-selection">
+              <span class="category-art daily-art"><img src="assets/images/vocabulary/daily-actions/wake-up.webp" alt=""></span>
+              <span class="category-copy"><strong>Daily Actions</strong><small>Learn common English verbs through everyday activities.</small><b>20 vocabulary items</b></span>
+              <span class="category-action">Select <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
         </section>
 
         <section class="screen" id="mode-selection" data-screen-panel hidden>
@@ -403,7 +425,9 @@
               <input id="vocabulary-search" type="search" placeholder="Search English or Indonesian..." autocomplete="off">
             </label>
             <div class="review-filter" aria-label="Vocabulary review filter">
-              <button class="filter-button is-active" type="button" data-review-filter="all">All words</button>
+              <button class="filter-button is-active" type="button" data-review-filter="all">All Categories</button>
+              <button class="filter-button" type="button" data-review-filter="classroom-objects">Classroom Objects</button>
+              <button class="filter-button" type="button" data-review-filter="daily-actions">Daily Actions</button>
               <button class="filter-button" type="button" data-review-filter="practice">Need practice</button>
             </div>
           </div>
