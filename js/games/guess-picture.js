@@ -89,7 +89,7 @@ window.GuessPictureGame = (() => {
     elements.progressTrack.setAttribute("aria-valuenow", String(currentIndex + 1));
     elements.progressBar.style.width = `${((currentIndex + 1) / QUESTION_COUNT) * 100}%`;
     elements.image.src = target.image;
-    elements.image.alt = "A partially concealed classroom object";
+    elements.image.alt = "A partially concealed vocabulary picture";
     elements.feedback.textContent = "";
     elements.feedback.className = "picture-feedback";
     elements.next.hidden = true;

@@ -3,7 +3,8 @@
 window.VocabularyData = Object.freeze({
   categories: Object.freeze([
     Object.freeze({ id: "classroom-objects", name: "Classroom Objects", description: "Learn words for things in and around the classroom.", image: "assets/images/vocabulary/classroom-objects/book.webp", count: 20 }),
-    Object.freeze({ id: "daily-actions", name: "Daily Actions", description: "Learn common English verbs through everyday activities.", image: "assets/images/vocabulary/daily-actions/wake-up.webp", count: 20 })
+    Object.freeze({ id: "daily-actions", name: "Daily Actions", description: "Learn common English verbs through everyday activities.", image: "assets/images/vocabulary/daily-actions/wake-up.webp", count: 20 }),
+    Object.freeze({ id: "animals", name: "Animals", description: "Learn common animal names at Pre-A1–A1 level.", image: "assets/images/vocabulary/animals/cat.webp", count: 20 })
   ]),
   items: Object.freeze([
     { id: "book", category: "classroom-objects", word: "Book", translation: "Buku", image: "assets/images/vocabulary/classroom-objects/book.webp", pronunciation: "Book", example: "I read a book.", exampleTranslation: "Saya membaca buku." },
@@ -45,7 +46,27 @@ window.VocabularyData = Object.freeze({
     { id: "watch", category: "daily-actions", word: "Watch", translation: "Menonton", image: "assets/images/vocabulary/daily-actions/watch.webp", pronunciation: "Watch", example: "I watch television.", exampleTranslation: "Saya menonton televisi." },
     { id: "clean", category: "daily-actions", word: "Clean", translation: "Membersihkan", image: "assets/images/vocabulary/daily-actions/clean.webp", pronunciation: "Clean", example: "I clean my room.", exampleTranslation: "Saya membersihkan kamar saya." },
     { id: "go", category: "daily-actions", word: "Go", translation: "Pergi", image: "assets/images/vocabulary/daily-actions/go.webp", pronunciation: "Go", example: "I go to school.", exampleTranslation: "Saya pergi ke sekolah." },
-    { id: "sing", category: "daily-actions", word: "Sing", translation: "Bernyanyi", image: "assets/images/vocabulary/daily-actions/sing.webp", pronunciation: "Sing", example: "I sing a song.", exampleTranslation: "Saya menyanyikan sebuah lagu." }
+    { id: "sing", category: "daily-actions", word: "Sing", translation: "Bernyanyi", image: "assets/images/vocabulary/daily-actions/sing.webp", pronunciation: "Sing", example: "I sing a song.", exampleTranslation: "Saya menyanyikan sebuah lagu." },
+    { id: "cat", category: "animals", word: "Cat", translation: "Kucing", image: "assets/images/vocabulary/animals/cat.webp", pronunciation: "Cat" },
+    { id: "dog", category: "animals", word: "Dog", translation: "Anjing", image: "assets/images/vocabulary/animals/dog.webp", pronunciation: "Dog" },
+    { id: "rabbit", category: "animals", word: "Rabbit", translation: "Kelinci", image: "assets/images/vocabulary/animals/rabbit.webp", pronunciation: "Rabbit" },
+    { id: "bird", category: "animals", word: "Bird", translation: "Burung", image: "assets/images/vocabulary/animals/bird.webp", pronunciation: "Bird" },
+    { id: "fish", category: "animals", word: "Fish", translation: "Ikan", image: "assets/images/vocabulary/animals/fish.webp", pronunciation: "Fish" },
+    { id: "chicken", category: "animals", word: "Chicken", translation: "Ayam", image: "assets/images/vocabulary/animals/chicken.webp", pronunciation: "Chicken" },
+    { id: "duck", category: "animals", word: "Duck", translation: "Bebek", image: "assets/images/vocabulary/animals/duck.webp", pronunciation: "Duck" },
+    { id: "cow", category: "animals", word: "Cow", translation: "Sapi", image: "assets/images/vocabulary/animals/cow.webp", pronunciation: "Cow" },
+    { id: "goat", category: "animals", word: "Goat", translation: "Kambing", image: "assets/images/vocabulary/animals/goat.webp", pronunciation: "Goat" },
+    { id: "horse", category: "animals", word: "Horse", translation: "Kuda", image: "assets/images/vocabulary/animals/horse.webp", pronunciation: "Horse" },
+    { id: "sheep", category: "animals", word: "Sheep", translation: "Domba", image: "assets/images/vocabulary/animals/sheep.webp", pronunciation: "Sheep" },
+    { id: "elephant", category: "animals", word: "Elephant", translation: "Gajah", image: "assets/images/vocabulary/animals/elephant.webp", pronunciation: "Elephant" },
+    { id: "lion", category: "animals", word: "Lion", translation: "Singa", image: "assets/images/vocabulary/animals/lion.webp", pronunciation: "Lion" },
+    { id: "tiger", category: "animals", word: "Tiger", translation: "Harimau", image: "assets/images/vocabulary/animals/tiger.webp", pronunciation: "Tiger" },
+    { id: "monkey", category: "animals", word: "Monkey", translation: "Monyet", image: "assets/images/vocabulary/animals/monkey.webp", pronunciation: "Monkey" },
+    { id: "giraffe", category: "animals", word: "Giraffe", translation: "Jerapah", image: "assets/images/vocabulary/animals/giraffe.webp", pronunciation: "Giraffe" },
+    { id: "zebra", category: "animals", word: "Zebra", translation: "Zebra", image: "assets/images/vocabulary/animals/zebra.webp", pronunciation: "Zebra" },
+    { id: "bear", category: "animals", word: "Bear", translation: "Beruang", image: "assets/images/vocabulary/animals/bear.webp", pronunciation: "Bear" },
+    { id: "snake", category: "animals", word: "Snake", translation: "Ular", image: "assets/images/vocabulary/animals/snake.webp", pronunciation: "Snake" },
+    { id: "butterfly", category: "animals", word: "Butterfly", translation: "Kupu-kupu", image: "assets/images/vocabulary/animals/butterfly.webp", pronunciation: "Butterfly" }
   ]),
 
   getById(id) {

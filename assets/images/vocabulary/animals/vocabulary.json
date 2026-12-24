@@ -1,0 +1,122 @@
+[
+  {
+    "id": "cat",
+    "word": "Cat",
+    "translation": "Kucing",
+    "image": "assets/images/vocabulary/animals/cat.webp"
+  },
+  {
+    "id": "dog",
+    "word": "Dog",
+    "translation": "Anjing",
+    "image": "assets/images/vocabulary/animals/dog.webp"
+  },
+  {
+    "id": "rabbit",
+    "word": "Rabbit",
+    "translation": "Kelinci",
+    "image": "assets/images/vocabulary/animals/rabbit.webp"
+  },
+  {
+    "id": "bird",
+    "word": "Bird",
+    "translation": "Burung",
+    "image": "assets/images/vocabulary/animals/bird.webp"
+  },
+  {
+    "id": "fish",
+    "word": "Fish",
+    "translation": "Ikan",
+    "image": "assets/images/vocabulary/animals/fish.webp"
+  },
+  {
+    "id": "chicken",
+    "word": "Chicken",
+    "translation": "Ayam",
+    "image": "assets/images/vocabulary/animals/chicken.webp"
+  },
+  {
+    "id": "duck",
+    "word": "Duck",
+    "translation": "Bebek",
+    "image": "assets/images/vocabulary/animals/duck.webp"
+  },
+  {
+    "id": "cow",
+    "word": "Cow",
+    "translation": "Sapi",
+    "image": "assets/images/vocabulary/animals/cow.webp"
+  },
+  {
+    "id": "goat",
+    "word": "Goat",
+    "translation": "Kambing",
+    "image": "assets/images/vocabulary/animals/goat.webp"
+  },
+  {
+    "id": "horse",
+    "word": "Horse",
+    "translation": "Kuda",
+    "image": "assets/images/vocabulary/animals/horse.webp"
+  },
+  {
+    "id": "sheep",
+    "word": "Sheep",
+    "translation": "Domba",
+    "image": "assets/images/vocabulary/animals/sheep.webp"
+  },
+  {
+    "id": "elephant",
+    "word": "Elephant",
+    "translation": "Gajah",
+    "image": "assets/images/vocabulary/animals/elephant.webp"
+  },
+  {
+    "id": "lion",
+    "word": "Lion",
+    "translation": "Singa",
+    "image": "assets/images/vocabulary/animals/lion.webp"
+  },
+  {
+    "id": "tiger",
+    "word": "Tiger",
+    "translation": "Harimau",
+    "image": "assets/images/vocabulary/animals/tiger.webp"
+  },
+  {
+    "id": "monkey",
+    "word": "Monkey",
+    "translation": "Monyet",
+    "image": "assets/images/vocabulary/animals/monkey.webp"
+  },
+  {
+    "id": "giraffe",
+    "word": "Giraffe",
+    "translation": "Jerapah",
+    "image": "assets/images/vocabulary/animals/giraffe.webp"
+  },
+  {
+    "id": "zebra",
+    "word": "Zebra",
+    "translation": "Zebra",
+    "image": "assets/images/vocabulary/animals/zebra.webp"
+  },
+  {
+    "id": "bear",
+    "word": "Bear",
+    "translation": "Beruang",
+    "image": "assets/images/vocabulary/animals/bear.webp"
+  },
+  {
+    "id": "snake",
+    "word": "Snake",
+    "translation": "Ular",
+    "image": "assets/images/vocabulary/animals/snake.webp"
+  },
+  {
+    "id": "butterfly",
+    "word": "Butterfly",
+    "translation": "Kupu-kupu",
+    "image": "assets/images/vocabulary/animals/butterfly.webp"
+  }
+]
