@@ -1,3 +1,11 @@
-Daily Actions illustration pack
+Daily Actions replacement illustration assets
 
-20 individual WebP image crops from a generated 5 x 4 illustration sheet. The illustrations retain their scene backgrounds and are not transparent cutouts. These files are stored at assets/images/vocabulary/daily-actions/. vocabulary.json contains suggested vocabulary metadata and example sentences.
+Contains 20 individual 512x512 WebP illustrations with transparent alpha backgrounds.
+No words, labels, captions, or vocabulary text are embedded in the images.
+
+Replace the matching image files in your existing directory:
+assets/images/vocabulary/daily-actions/
+
+IMPORTANT: This ZIP contains images only. It does not include or replace your
+existing vocabulary.json or application source files. Keep your current data,
+translations, examples, and filenames unchanged.
