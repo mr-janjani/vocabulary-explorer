@@ -1,0 +1,202 @@
+[
+    {
+        "id": "book", 
+        "category": "classroom-objects", 
+        "word": "Book", 
+        "translation": "Buku", 
+        "image": "assets/images/vocabulary/classroom-objects/book.webp", 
+        "pronunciation": "Book", 
+        "example": "I read a book.", 
+        "exampleTranslation": "Saya membaca buku."
+    },
+    { 
+        "id": "notebook", 
+        "category": "classroom-objects", 
+        "word": "Notebook", 
+        "translation": "Buku catatan", 
+        "image": "assets/images/vocabulary/classroom-objects/notebook.webp", 
+        "pronunciation": "Notebook", 
+        "example": "I write in my notebook.", 
+        "exampleTranslation": "Saya menulis di buku catatan."
+    },
+    { 
+        "id": "pencil", 
+        "category": "classroom-objects", 
+        "word": "Pencil", 
+        "translation": "Pensil", 
+        "image": "assets/images/vocabulary/classroom-objects/pencil.webp", 
+        "pronunciation": "Pencil", 
+        "example": "I draw with a pencil.", 
+        "exampleTranslation": "Saya menggambar dengan pensil."
+    },
+    { 
+        "id": "pen", 
+        "category": "classroom-objects", 
+        "word": "Pen", 
+        "translation": "Pulpen", 
+        "image": "assets/images/vocabulary/classroom-objects/pen.webp", 
+        "pronunciation": "Pen", 
+        "example": "I write with my pen.", 
+        "exampleTranslation": "Saya menulis dengan pulpen."
+    },
+    { 
+        "id": "eraser", 
+        "category": "classroom-objects", 
+        "word": "Eraser", 
+        "translation": "Penghapus", 
+        "image": "assets/images/vocabulary/classroom-objects/eraser.webp", 
+        "pronunciation": "Eraser", 
+        "example": "I use an eraser.", 
+        "exampleTranslation": "Saya menggunakan penghapus."
+    },
+    { 
+        "id": "ruler", 
+        "category": "classroom-objects", 
+        "word": "Ruler", 
+        "translation": "Penggaris", 
+        "image": "assets/images/vocabulary/classroom-objects/ruler.webp", 
+        "pronunciation": "Ruler", 
+        "example":"I measure with a ruler.", 
+        "exampleTranslation":"Saya mengukur dengan penggaris."
+    },
+    { 
+        "id": "sharpener", 
+        "category": "classroom-objects", 
+        "word": "Sharpener", 
+        "translation": "Rautan", 
+        "image": "assets/images/vocabulary/classroom-objects/sharpener.webp", 
+        "pronunciation": "Sharpener", 
+        "example": "I use a sharpener.", 
+        "exampleTranslation": "Saya menggunakan rautan."
+    },
+    { 
+        "id": "school-bag", 
+        "category": "classroom-objects", 
+        "word": "School bag", 
+        "translation": "Tas sekolah", 
+        "image": "assets/images/vocabulary/classroom-objects/school-bag.webp", 
+        "pronunciation": "School bag", 
+        "example": "My school bag is blue.", 
+        "exampleTranslation": "Tas sekolah saya berwarna biru."
+    },
+    { 
+        "id": "desk", 
+        "category": "classroom-objects", 
+        "word": "Desk", 
+        "translation": "Meja belajar", 
+        "image": "assets/images/vocabulary/classroom-objects/desk.webp", 
+        "pronunciation": "Desk", 
+        "example": "My book is on the desk.", 
+        "exampleTranslation": "Buku saya ada di meja."
+    },
+    { 
+        "id": "chair", 
+        "category": "classroom-objects", 
+        "word": "Chair", 
+        "translation": "Kursi", 
+        "image": "assets/images/vocabulary/classroom-objects/chair.webp", 
+        "pronunciation": "Chair", 
+        "example": "I sit on a chair.", 
+        "exampleTranslation": "Saya duduk di kursi."
+    },
+    { 
+        "id": "whiteboard", 
+        "category": "classroom-objects", 
+        "word": "Whiteboard", 
+        "translation": "Papan tulis putih", 
+        "image": "assets/images/vocabulary/classroom-objects/whiteboard.webp", 
+        "pronunciation": "Whiteboard", 
+        "example": "The teacher writes on the whiteboard.", 
+        "exampleTranslation": "Guru menulis di papan tulis putih."
+    },
+    { 
+        "id": "marker", 
+        "category": "classroom-objects", 
+        "word": "Marker", 
+        "translation": "Spidol", 
+        "image": "assets/images/vocabulary/classroom-objects/marker.webp", 
+        "pronunciation": "Marker", 
+        "example": "I use a marker.", 
+        "exampleTranslation": "Saya menggunakan spidol."
+    },
+    { 
+        "id": "chalk", 
+        "category": "classroom-objects", 
+        "word": "Chalk", 
+        "translation": "Kapur", 
+        "image": "assets/images/vocabulary/classroom-objects/chalk.webp", 
+        "pronunciation": "Chalk", 
+        "example": "The teacher uses chalk.", 
+        "exampleTranslation": "Guru menggunakan kapur."
+    },
+    { 
+        "id": "pencil-case", 
+        "category": "classroom-objects", 
+        "word": "Pencil case", 
+        "translation": "Tempat pensil", 
+        "image": "assets/images/vocabulary/classroom-objects/pencil-case.webp", 
+        "pronunciation": "Pencil case", 
+        "example": "My pencil case is red.", 
+        "exampleTranslation": "Tempat pensil saya berwarna merah."
+    },
+    { 
+        "id": "scissors", 
+        "category": "classroom-objects", 
+        "word": "Scissors", 
+        "translation": "Gunting", 
+        "image": "assets/images/vocabulary/classroom-objects/scissors.webp", 
+        "pronunciation": "Scissors", 
+        "example": "I cut paper with scissors.", 
+        "exampleTranslation": "Saya memotong kertas dengan gunting."
+    },
+    { 
+        "id": "glue", 
+        "category": "classroom-objects", 
+        "word": "Glue", 
+        "translation": "Lem", 
+        "image": "assets/images/vocabulary/classroom-objects/glue.webp", 
+        "pronunciation": "Glue", 
+        "example": "I use glue for my craft.", 
+        "exampleTranslation": "Saya menggunakan lem untuk kerajinan."
+    },
+    { 
+        "id": "paper", 
+        "category": "classroom-objects", 
+        "word": "Paper", 
+        "translation": "Kertas", 
+        "image": "assets/images/vocabulary/classroom-objects/paper.webp", 
+        "pronunciation": "Paper", 
+        "example": "I draw on paper.", 
+        "exampleTranslation": "Saya menggambar di kertas."
+    },
+    { 
+        "id": "crayon", 
+        "category": "classroom-objects", 
+        "word": "Crayon", 
+        "translation": "Krayon", 
+        "image": "assets/images/vocabulary/classroom-objects/crayon.webp", 
+        "pronunciation": "Crayon", 
+        "example": "I color with a crayon.", 
+        "exampleTranslation": "Saya mewarnai dengan krayon."
+    },
+    { 
+        "id": "clock", 
+        "category": "classroom-objects", 
+        "word": "Clock", 
+        "translation": "Jam dinding", 
+        "image": "assets/images/vocabulary/classroom-objects/clock.webp", 
+        "pronunciation": "Clock", 
+        "example": "The clock is on the wall.", 
+        "exampleTranslation": "Jam ada di dinding."
+    },
+    { 
+        "id": "backpack", 
+        "category": "classroom-objects", 
+        "word": "Backpack", 
+        "translation": "Ransel", 
+        "image": "assets/images/vocabulary/classroom-objects/backpack.webp", 
+        "pronunciation": "Backpack", 
+        "example": "I put my books in my backpack.", 
+        "exampleTranslation": "Saya memasukkan buku ke dalam ransel saya."
+    }
+]
