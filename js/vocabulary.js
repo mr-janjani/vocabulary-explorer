@@ -2,9 +2,34 @@
 
 window.VocabularyData = Object.freeze({
   categories: Object.freeze([
-    Object.freeze({ id: "classroom-objects", name: "Classroom Objects", description: "Learn words for things in and around the classroom.", image: "assets/images/vocabulary/classroom-objects/book.webp", count: 20 }),
-    Object.freeze({ id: "daily-actions", name: "Daily Actions", description: "Learn common English verbs through everyday activities.", image: "assets/images/vocabulary/daily-actions/wake-up.webp", count: 20 }),
-    Object.freeze({ id: "animals", name: "Animals", description: "Learn common animal names at Pre-A1–A1 level.", image: "assets/images/vocabulary/animals/cat.webp", count: 20 })
+    Object.freeze({ 
+      id: "classroom-objects", 
+      name: "Classroom Objects", 
+      description: "Learn words for things in and around the classroom.", 
+      image: "assets/images/vocabulary/classroom-objects/book.webp", 
+      count: 20 
+    }),
+    Object.freeze({ 
+      id: "daily-actions", 
+      name: "Daily Actions", 
+      description: "Learn common English verbs through everyday activities.", 
+      image: "assets/images/vocabulary/daily-actions/wake-up.webp", 
+      count: 20 
+    }),
+    Object.freeze({ 
+      id: "animals", 
+      name: "Animals", 
+      description: "Learn common animal names at Pre-A1–A1 level.", 
+      image: "assets/images/vocabulary/animals/cat.webp", 
+      count: 20 
+    }),
+    Object.freeze({ 
+      id: "fruits", 
+      name: "Fruits", 
+      description: "Learn the names of common fruits in English.", 
+      image: "assets/images/vocabulary/fruits/apple.webp", 
+      count: 20 
+    })
   ]),
   items: Object.freeze([
     { id: "book", category: "classroom-objects", word: "Book", translation: "Buku", image: "assets/images/vocabulary/classroom-objects/book.webp", pronunciation: "Book", example: "I read a book.", exampleTranslation: "Saya membaca buku." },
@@ -66,7 +91,27 @@ window.VocabularyData = Object.freeze({
     { id: "zebra", category: "animals", word: "Zebra", translation: "Zebra", image: "assets/images/vocabulary/animals/zebra.webp", pronunciation: "Zebra" },
     { id: "bear", category: "animals", word: "Bear", translation: "Beruang", image: "assets/images/vocabulary/animals/bear.webp", pronunciation: "Bear" },
     { id: "snake", category: "animals", word: "Snake", translation: "Ular", image: "assets/images/vocabulary/animals/snake.webp", pronunciation: "Snake" },
-    { id: "butterfly", category: "animals", word: "Butterfly", translation: "Kupu-kupu", image: "assets/images/vocabulary/animals/butterfly.webp", pronunciation: "Butterfly" }
+    { id: "butterfly", category: "animals", word: "Butterfly", translation: "Kupu-kupu", image: "assets/images/vocabulary/animals/butterfly.webp", pronunciation: "Butterfly" },    
+    { id: "apple", category: "fruits", word: "Apple", translation: "Apel", image: "assets/images/vocabulary/fruits/apple.webp", pronunciation: "Apple" },
+    { id: "banana", category: "fruits", word: "Banana", translation: "Pisang", image: "assets/images/vocabulary/fruits/banana.webp", pronunciation: "Banana" },
+    { id: "orange", category: "fruits", word: "Orange", translation: "Jeruk", image: "assets/images/vocabulary/fruits/orange.webp", pronunciation: "Orange" },
+    { id: "mango", category: "fruits", word: "Mango", translation: "Mangga", image: "assets/images/vocabulary/fruits/mango.webp", pronunciation: "Mango" },
+    { id: "grapes", category: "fruits", word: "Grapes", translation: "Anggur", image: "assets/images/vocabulary/fruits/grapes.webp", pronunciation: "Grapes" },
+    { id: "watermelon", category: "fruits", word: "Watermelon", translation: "Semangka", image: "assets/images/vocabulary/fruits/watermelon.webp", pronunciation: "Watermelon" },
+    { id: "pineapple", category: "fruits", word: "Pineapple", translation: "Nanas", image: "assets/images/vocabulary/fruits/pineapple.webp", pronunciation: "Pineapple" },
+    { id: "strawberry", category: "fruits", word: "Strawberry", translation: "Stroberi", image: "assets/images/vocabulary/fruits/strawberry.webp", pronunciation: "Strawberry" },
+    { id: "papaya", category: "fruits", word: "Papaya", translation: "Pepaya", image: "assets/images/vocabulary/fruits/papaya.webp", pronunciation: "Papaya" },
+    { id: "avocado", category: "fruits", word: "Avocado", translation: "Alpukat", image: "assets/images/vocabulary/fruits/avocado.webp", pronunciation: "Avocado" },
+    { id: "coconut", category: "fruits", word: "Coconut", translation: "Kelapa", image: "assets/images/vocabulary/fruits/coconut.webp", pronunciation: "Coconut" },
+    { id: "lemon", category: "fruits", word: "Lemon", translation: "Lemon", image: "assets/images/vocabulary/fruits/lemon.webp", pronunciation: "Lemon" },
+    { id: "pear", category: "fruits", word: "Pear", translation: "Pir", image: "assets/images/vocabulary/fruits/pear.webp", pronunciation: "Pear" },
+    { id: "guava", category: "fruits", word: "Guava", translation: "Jambu biji", image: "assets/images/vocabulary/fruits/guava.webp", pronunciation: "Guava" },
+    { id: "dragon-fruit", category: "fruits", word: "Dragon fruit", translation: "Buah naga", image: "assets/images/vocabulary/fruits/dragon-fruit.webp", pronunciation: "Dragon fruit" },
+    { id: "rambutan", category: "fruits", word: "Rambutan", translation: "Rambutan", image: "assets/images/vocabulary/fruits/rambutan.webp", pronunciation: "Rambutan" },
+    { id: "durian", category: "fruits", word: "Durian", translation: "Durian", image: "assets/images/vocabulary/fruits/durian.webp", pronunciation: "Durian" },
+    { id: "melon", category: "fruits", word: "Melon", translation: "Melon", image: "assets/images/vocabulary/fruits/melon.webp", pronunciation: "Melon" },
+    { id: "cherry", category: "fruits", word: "Cherry", translation: "Ceri", image: "assets/images/vocabulary/fruits/cherry.webp", pronunciation: "Cherry" },
+    { id: "peach", category: "fruits", word: "Peach", translation: "Persik", image: "assets/images/vocabulary/fruits/peach.webp", pronunciation: "Peach" }
   ]),
 
   getById(id) {

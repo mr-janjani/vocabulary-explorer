@@ -45,6 +45,13 @@ window.VocabularyStorage = (() => {
           correctAnswers: 0,
           bestScores: { listenChoose: 0, wordMatch: 0, spellIt: 0, guessPicture: 0 },
           practiceIds: []
+        },
+        fruits: {
+          completedRounds: 0,
+          totalQuestions: 0,
+          correctAnswers: 0,
+          bestScores: { listenChoose: 0, wordMatch: 0, spellIt: 0, guessPicture: 0 },
+          practiceIds: []
         }
       }
     };
@@ -72,9 +79,9 @@ window.VocabularyStorage = (() => {
     state.practiceIds = Array.isArray(raw.practiceIds) ? raw.practiceIds.filter((id) => typeof id === "string") : [];
     state.recentlyPlayedModes = Array.isArray(raw.recentlyPlayedModes) ? raw.recentlyPlayedModes.filter((mode) => typeof mode === "string").slice(0, 5) : [];
     state.recentlyPlayedCategories = Array.isArray(raw.recentlyPlayedCategories) ? raw.recentlyPlayedCategories.filter((category) => typeof category === "string").slice(0, 5) : [];
-    state.selectedCategory = ["classroom-objects", "daily-actions", "animals"].includes(raw.selectedCategory) ? raw.selectedCategory : "classroom-objects";
+    state.selectedCategory = ["classroom-objects", "daily-actions", "animals", "fruits"].includes(raw.selectedCategory) ? raw.selectedCategory : "classroom-objects";
 
-    ["classroom-objects", "daily-actions", "animals"].forEach((categoryId) => {
+    ["classroom-objects", "daily-actions", "animals", "fruits"].forEach((categoryId) => {
       const source = raw.categoryStats?.[categoryId] || {};
       const migrated = categoryId === "classroom-objects" && raw.version === 1
         ? {
