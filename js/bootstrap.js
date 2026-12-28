@@ -17,6 +17,10 @@
         {
             category: "fruits",
             path: "assets/data/vocabulary/fruits.json"
+        },
+        {
+            category: "food",
+            path: "assets/data/vocabulary/food.json"
         }
     ];
 

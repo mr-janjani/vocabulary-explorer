@@ -29,6 +29,13 @@ const VocabularyData = (() => {
             description: "Learn the names of common fruits in English.",
             image: "assets/images/vocabulary/fruits/apple.webp",
             count: 20
+        },
+        {
+            id: "food",
+            name: "Food",
+            description: "Explore common meals, snacks, and prepared foods.",
+            image: "assets/images/vocabulary/food/rice.webp",
+            count: 20
         }
     ];
 

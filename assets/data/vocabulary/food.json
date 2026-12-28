@@ -1,0 +1,162 @@
+[
+    {
+        "id": "rice",
+        "category": "food",
+        "word": "Rice",
+        "translation": "Nasi",
+        "image": "assets/images/vocabulary/food/rice.webp",
+        "pronunciation": "Rice"
+    },
+    {
+        "id": "bread",
+        "category": "food",
+        "word": "Bread",
+        "translation": "Roti",
+        "image": "assets/images/vocabulary/food/bread.webp",
+        "pronunciation": "Bread"
+    },
+    {
+        "id": "noodles",
+        "category": "food",
+        "word": "Noodles",
+        "translation": "Mi",
+        "image": "assets/images/vocabulary/food/noodles.webp",
+        "pronunciation": "Noodles"
+    },
+    {
+        "id": "soup",
+        "category": "food",
+        "word": "Soup",
+        "translation": "Sup",
+        "image": "assets/images/vocabulary/food/soup.webp",
+        "pronunciation": "Soup"
+    },
+    {
+        "id": "fried-egg",
+        "category": "food",
+        "word": "Fried Egg",
+        "translation": "Telur Goreng",
+        "image": "assets/images/vocabulary/food/fried-egg.webp",
+        "pronunciation": "Fried Egg"
+    },
+    {
+        "id": "omelette",
+        "category": "food",
+        "word": "Omelette",
+        "translation": "Telur Dadar",
+        "image": "assets/images/vocabulary/food/omelette.webp",
+        "pronunciation": "Omelette"
+    },
+    {
+        "id": "fried-chicken",
+        "category": "food",
+        "word": "Fried Chicken",
+        "translation": "Ayam Goreng",
+        "image": "assets/images/vocabulary/food/fried-chicken.webp",
+        "pronunciation": "Fried Chicken"
+    },
+    {
+        "id": "grilled-fish",
+        "category": "food",
+        "word": "Grilled Fish",
+        "translation": "Ikan Bakar",
+        "image": "assets/images/vocabulary/food/grilled-fish.webp",
+        "pronunciation": "Grilled Fish"
+    },
+    {
+        "id": "meatballs",
+        "category": "food",
+        "word": "Meatballs",
+        "translation": "Bakso",
+        "image": "assets/images/vocabulary/food/meatballs.webp",
+        "pronunciation": "Meatballs"
+    },
+    {
+        "id": "sausage",
+        "category": "food",
+        "word": "Sausage",
+        "translation": "Sosis",
+        "image": "assets/images/vocabulary/food/sausage.webp",
+        "pronunciation": "Sausage"
+    },
+    {
+        "id": "sandwich",
+        "category": "food",
+        "word": "Sandwich",
+        "translation": "Roti Lapis",
+        "image": "assets/images/vocabulary/food/sandwich.webp",
+        "pronunciation": "Sandwich"
+    },
+    {
+        "id": "hamburger",
+        "category": "food",
+        "word": "Hamburger",
+        "translation": "Hamburger",
+        "image": "assets/images/vocabulary/food/hamburger.webp",
+        "pronunciation": "Hamburger"
+    },
+    {
+        "id": "pizza",
+        "category": "food",
+        "word": "Pizza",
+        "translation": "Piza",
+        "image": "assets/images/vocabulary/food/pizza.webp",
+        "pronunciation": "Pizza"
+    },
+    {
+        "id": "fried-rice",
+        "category": "food",
+        "word": "Fried Rice",
+        "translation": "Nasi Goreng",
+        "image": "assets/images/vocabulary/food/fried-rice.webp",
+        "pronunciation": "Fried Rice"
+    },
+    {
+        "id": "porridge",
+        "category": "food",
+        "word": "Porridge",
+        "translation": "Bubur",
+        "image": "assets/images/vocabulary/food/porridge.webp",
+        "pronunciation": "Porridge"
+    },
+    {
+        "id": "pancakes",
+        "category": "food",
+        "word": "Pancakes",
+        "translation": "Panekuk",
+        "image": "assets/images/vocabulary/food/pancakes.webp",
+        "pronunciation": "Pancakes"
+    },
+    {
+        "id": "cake",
+        "category": "food",
+        "word": "Cake",
+        "translation": "Kue",
+        "image": "assets/images/vocabulary/food/cake.webp",
+        "pronunciation": "Cake"
+    },
+    {
+        "id": "biscuit",
+        "category": "food",
+        "word": "Biscuit",
+        "translation": "Biskuit",
+        "image": "assets/images/vocabulary/food/biscuits.webp",
+        "pronunciation": "Biscuit"
+    },
+    {
+        "id": "ice-cream",
+        "category": "food",
+        "word": "Ice Cream",
+        "translation": "Es Krim",
+        "image": "assets/images/vocabulary/food/ice-cream.webp",
+        "pronunciation": "Ice Cream"
+    },
+    {
+        "id": "dumplings",
+        "category": "food",
+        "word": "Dumplings",
+        "translation": "Pangsit",
+        "image": "assets/images/vocabulary/food/dumplings.webp",
+        "pronunciation": "Dumplings"
+    }
+]
